@@ -83,9 +83,8 @@ El proyecto está preparado para desplegarse en servicios como **Render**, **Rai
 
 ### URL pública
 
-> Completar con la URL una vez desplegado (Render / Railway / PythonAnywhere), o indicar que se
-> utilizó una simulación con Ngrok para la demo.
+Aplicación configurada para ejecución en entorno local.
 
 ## Autor
-
+Martininao Viani
 Proyecto final del curso de Python/Django.
