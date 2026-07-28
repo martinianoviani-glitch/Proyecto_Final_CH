@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+/* esto no se si hace falta pero lo dejo por las dudas */
+a { color: inherit; }
+.navbar { display: flex; justify-content: space-between; align-items: center; background: #1E2761; padding: 1rem 2rem; }
+.navbar .brand { color: #fff; font-weight: bold; font-size: 1.3rem; text-decoration: none; }
+.navbar nav a { color: #CADCFC; margin-left: 1rem; text-decoration: none; }
+.navbar nav a:hover { color: #fff; }
+.container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+.alert { background: #d4edda; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.post-card { background: #fff; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.post-card img { max-width: 100%; border-radius: 6px; }
+form input, form textarea, form select { width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+button, .btn { background: #1E2761; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+footer { text-align: center; padding: 1rem; color: #777; }
+.errorlist { color: #b30000; }

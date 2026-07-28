@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Mi Blog{% endblock %}
+{% block content %}
+<h1>Últimas publicaciones</h1>
+
+<div class="categories">
+    {% for cat in categories %}
+        <a href="?categoria={{ cat.name }}" class="btn">{{ cat.name }}</a>
+    {% endfor %}
+</div>
+
+{% for post in page_obj %}
+    <div class="post-card">
+        <h2><a href="{% url 'blog:post_detail' post.slug %}">{{ post.title }}</a></h2>
+        <p><small>Por {{ post.author.username }} el {{ post.created_at|date:"d/m/Y" }}{% if post.category %} · {{ post.category }}{% endif %}</small></p>
+        {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}
+        <p>{{ post.content|truncatewords:30 }}</p>
+        <a href="{% url 'blog:post_detail' post.slug %}">Leer más »</a>
+    </div>
+{% empty %}
+    <p>Todavía no hay publicaciones.</p>
+{% endfor %}
+
+<div class="pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">« Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente »</a>{% endif %}
+</div>
+{% endblock %}

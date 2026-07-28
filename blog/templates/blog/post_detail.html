@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="post-card">
+    <h1>{{ post.title }}</h1>
+    <p><small>Por {{ post.author.username }} el {{ post.created_at|date:"d/m/Y H:i" }}{% if post.category %} · {{ post.category }}{% endif %}</small></p>
+    {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}
+    <p>{{ post.content|linebreaks }}</p>
+    {% if user == post.author %}
+        <a href="{% url 'blog:post_update' post.slug %}" class="btn">Editar</a>
+    {% endif %}
+</article>
+<a href="{% url 'blog:post_list' %}">« Volver al inicio</a>
+{% endblock %}
